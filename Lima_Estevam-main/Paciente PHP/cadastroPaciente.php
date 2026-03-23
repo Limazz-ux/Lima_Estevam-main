@@ -1,3 +1,35 @@
+<?php
+session_start();
+include("../conexao.php");
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $nome = $_POST [''];
+    $email = $_POST [''];
+    $senha = $_POST [''];
+    $confSenha= $_POST[''];
+    $telefone = $_POST [''];
+    $cpf = $_POST [''];
+    $rg = $_POST [''];
+    $data_nascimento = $_POST [''];
+    $idade = $_POST [''];
+    $rua= $_POST[''];
+    $num = $_POST [''];
+    $cep = $_POST [''];
+    $complemento = $_POST [''];
+    $bairro = $_POST [''];
+    $cidade = $_POST [''];
+    $uf= $_POST[''];
+
+$sql = "INSERT INTO pacientes (nome, email, senha, telefone, cpf, rg, data_nascimento, idade, rua, num, cep, complemento, bairro, cidade, uf) VALUES ('$esp','$medico','$data','$motivo','$obs')";
+
+if (mysqli_query($conn,$sql) ) {
+    header("Location:loginPaciente.php");
+    exit;
+} else {
+    echo "Erro ao agendar consulta:" . mysqli_error($conn);
+}
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>

@@ -1,3 +1,25 @@
+<?php
+session_start();
+include("../conexao.php");
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $esp = $_POST ['especialidade'];
+    $medico = $_POST ['medico'];
+    $data = $_POST ['data_consulta'];
+    $horario= $_POST['horario'];
+    $motivo = $_POST ['motivo'];
+    $obs = $_POST ['observacoes'];
+
+$sql = "INSERT INTO AgendarConsulta (especialidade, medico, data_consulta, motivo_consulta, observacoes ) VALUES ('$esp','$medico','$data','$motivo','$obs')";
+
+if (mysqli_query($conn,$sql) ) {
+    header("Location:loginPaciente.php");
+    exit;
+} else {
+    echo "Erro ao agendar consulta:" . mysqli_error($conn);
+}
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -43,7 +65,7 @@
         <div class="agendamento-card">
             <h1>Agendar Consulta</h1>
 
-            <form method="POST">
+            <form method="POST" action="">
 
                 <!-- Especialidade -->
                 <label>Especialidade:</label>
@@ -59,19 +81,17 @@
 
                 <!-- Médico -->
                 <label>Médico:</label>
-                <input type="text" name="medico" placeholder="Ex: Dra Natália">
+                <input type="text" name="medico" placeholder="Ex: Dra Natália" >
 
                 <!-- Data -->
                 <label>Data:</label>
-                <input type="date" name="data">
+                <input type="date" name="data_consulta" required >
 
-                <!-- Horário -->
-                <label>Horário:</label>
-                <input type="time" name="horario">
+              
 
                 <!-- Motivo -->
                 <label>Motivo da consulta:</label>
-                <textarea name="motivo" placeholder="Descreva o por quê você está vindo à clínica"></textarea>
+                <textarea name="motivo" placeholder="Descreva o por quê você está vindo à clínica" ></textarea>
 
                 <!-- Observações -->
                 <label>Observações:</label>
